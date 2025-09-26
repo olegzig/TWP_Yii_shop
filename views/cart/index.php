@@ -36,7 +36,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 </div>
                                 <div class="col-md-4">
                                     <h5 class="card-title"><?= Html::encode($item->product->name) ?></h5>
-                                    <p class="text-muted"><?= number_format($item->product->price, 2) ?> ₽/шт</p>
+                                    <p class="text-muted"><?= number_format($item->product->price, 2) ?> BYN/шт</p>
                                 </div>
                                 <div class="col-md-3">
                                     <?php $form = ActiveForm::begin([
@@ -59,7 +59,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     <?php ActiveForm::end(); ?>
                                 </div>
                                 <div class="col-md-2 text-center">
-                                    <strong><?= number_format($item->getTotalPrice(), 2) ?> ₽</strong>
+                                    <strong><?= number_format($item->getTotalPrice(), 2) ?> BYN</strong>
                                 </div>
                                 <div class="col-md-1 text-end">
                                     <?= Html::a(
@@ -98,7 +98,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <div class="card-body">
                         <div class="d-flex justify-content-between mb-2">
                             <span>Товары:</span>
-                            <span><?= number_format($total, 2) ?> ₽</span>
+                            <span><?= number_format($total, 2) ?> BYN</span>
                         </div>
                         <div class="d-flex justify-content-between mb-2">
                             <span>Доставка:</span>
@@ -107,7 +107,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <hr>
                         <div class="d-flex justify-content-between mb-3">
                             <strong>Общая сумма:</strong>
-                            <strong class="h5 text-primary"><?= number_format($total, 2) ?> ₽</strong>
+                            <strong class="h5 text-primary"><?= number_format($total, 2) ?> BYN</strong>
                         </div>
                         
                         <?= Html::a('Оформить заказ', ['#'], [

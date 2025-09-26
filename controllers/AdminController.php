@@ -84,9 +84,24 @@ class AdminController extends Controller
     {
         $model = new Product();
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            Yii::$app->session->setFlash('success', 'Товар успешно создан');
-            return $this->redirect(['products']);
+        if ($model->load(Yii::$app->request->post())) {
+            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
+
+            if ($model->validate()) {
+                if ($model->imageFile) {
+                    $fileName = Yii::$app->security->generateRandomString() . '.' . $model->imageFile->extension;
+                    $imagePath = Yii::getAlias('@webroot/uploads/products/');
+                    if (!is_dir($imagePath)) {
+                        mkdir($imagePath, 0777, true);
+                    }
+                    $model->imageFile->saveAs($imagePath . $fileName);
+                    $model->image = $fileName;
+                }
+                if ($model->save(false)) {
+                    Yii::$app->session->setFlash('success', 'Товар успешно создан');
+                    return $this->redirect(['products']);
+                }
+            }
         }
 
         return $this->render('create', [
@@ -101,12 +116,42 @@ class AdminController extends Controller
     {
         $model = $this->findProductModel($id);
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            Yii::$app->session->setFlash('success', 'Товар успешно обновлен');
-            return $this->redirect(['products']);
+        if ($model->load(Yii::$app->request->post())) {
+            // Загружаем экземпляр файла ДО валидации
+            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
+
+            // ВАЖНО: Сначала проверяем валидность данных модели
+            if ($model->validate()) {
+                // Если с файлом всё в порядке, обрабатываем его
+                if ($model->imageFile) {
+                    $fileName = Yii::$app->security->generateRandomString() . '.' . $model->imageFile->extension;
+                    $imagePath = Yii::getAlias('@webroot/uploads/products/');
+
+                    if (!is_dir($imagePath)) {
+                        mkdir($imagePath, 0777, true);
+                    }
+
+                    // Сохраняем файл на диск
+                    if ($model->imageFile->saveAs($imagePath . $fileName)) {
+                        // Удаляем старое изображение, если оно есть
+                        if ($model->image && file_exists($imagePath . $model->image)) {
+                            unlink($imagePath . $model->image);
+                        }
+                        // Присваиваем модели новое имя файла
+                        $model->image = $fileName;
+                    }
+                }
+
+                // Сохраняем модель без повторной валидации (false)
+                if ($model->save(false)) {
+                    Yii::$app->session->setFlash('success', 'Товар успешно обновлен');
+                    return $this->redirect(['products']);
+                }
+            }
+            // Если валидация не прошла, ошибки автоматически отобразятся в форме
         }
 
-         return $this->render('update', [
+        return $this->render('update', [
             'model' => $model,
         ]);
     }

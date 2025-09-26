@@ -21,7 +21,7 @@ use yii\bootstrap5\ActiveForm;
         
         <div class="mt-auto">
             <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="h5 text-primary"><?= number_format($model->price, 2) ?> ₽</span>
+                <span class="h5 text-primary"><?= number_format($model->price, 2) ?> BYN</span>
                 <span class="badge bg-<?= $model->isAvailable() ? 'success' : 'danger' ?>">
                     <?= $model->isAvailable() ? "В наличии ($model->stock)" : 'Нет в наличии' ?>
                 </span>

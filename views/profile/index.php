@@ -81,7 +81,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         </div>
                         <div class="col-md-4">
                             <div class="border rounded p-3">
-                                <h3>0 ₽</h3>
+                                <h3>0 BYN</h3>
                                 <p class="text-muted mb-0">Всего потрачено</p>
                             </div>
                         </div>

@@ -149,7 +149,19 @@ class Product extends ActiveRecord
     }
 
     public function getFormattedPrice()
-{
-    return number_format($this->price, 2) . ' BYN';
-}
+    {
+        return number_format($this->price, 2) . ' BYN';
+    }
+
+    public function beforeSave($insert)
+    {
+        if (parent::beforeSave($insert)) {
+            $this->imageFile = UploadedFile::getInstance($this, 'imageFile');
+            if ($this->imageFile) {
+                $this->upload();
+            }
+            return true;
+        }
+        return false;
+    }
 }

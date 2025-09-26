@@ -92,6 +92,28 @@ $cartCount = Yii::$app->user->isGuest ? 0 : \app\models\Cart::getTotalQuantity(Y
     <?php $this->endBody() ?>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="<?= Yii::getAlias('@web/js/cart.js') ?>"></script>
+    <script>
+        // Инициализация алертов Bootstrap
+        document.addEventListener('DOMContentLoaded', function () {
+            // Закрытие алертов по таймеру
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function (alert) {
+                const closeButton = alert.querySelector('.btn-close');
+                if (closeButton) {
+                    closeButton.addEventListener('click', function () {
+                        alert.remove();
+                    });
+                }
+
+                // Автоматическое закрытие через 3 секунды
+                setTimeout(function () {
+                    if (alert.parentNode) {
+                        alert.remove();
+                    }
+                }, 3000);
+            });
+        });
+    </script>
 </body>
 
 </html>

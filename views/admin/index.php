@@ -76,7 +76,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-3 mb-3">
-                            <?= Html::a('<i class="bi bi-plus-circle"></i> Добавить товар', ['product-create'], [
+                            <?= Html::a('<i class="bi bi-plus-circle"></i> Добавить товар', ['create'], [
                                 'class' => 'btn btn-outline-primary w-100'
                             ]) ?>
                         </div>

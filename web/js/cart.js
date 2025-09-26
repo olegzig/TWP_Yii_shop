@@ -30,18 +30,27 @@ $(document).ready(function() {
 });
 
 function showAlert(message, type) {
+    // Удаляем все существующие алерты
+    const existingAlerts = document.querySelectorAll('.custom-alert');
+    existingAlerts.forEach(alert => alert.remove());
+    
+    const alertId = 'alert-' + Date.now();
     const alertHtml = `
-        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        <div id="${alertId}" class="alert alert-${type} alert-dismissible fade show custom-alert" role="alert">
             ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
         </div>
     `;
     
-    // Добавляем alert в начало контейнера
-    $('.container').prepend(alertHtml);
+    // Добавляем в начало контейнера
+    const container = document.querySelector('.container');
+    container.insertAdjacentHTML('afterbegin', alertHtml);
     
-    // Автоматически скрываем через 3 секунды
+    // Автоматическое удаление через 3 секунды
     setTimeout(() => {
-        $('.alert').alert('close');
+        const alertElement = document.getElementById(alertId);
+        if (alertElement) {
+            alertElement.remove();
+        }
     }, 3000);
 }
