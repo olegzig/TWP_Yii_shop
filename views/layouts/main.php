@@ -7,7 +7,12 @@ use yii\bootstrap5\Html;
 /** @var yii\web\View $this */
 /** @var string $content */
 
-$cartCount = Yii::$app->user->isGuest ? 0 : \app\models\Cart::getTotalQuantity(Yii::$app->user->id);
+$cartCount = 0;
+if (!Yii::$app->user->isGuest) {
+    $cartCount = \app\models\Cart::find()
+        ->where(['user_id' => Yii::$app->user->id])
+        ->sum('quantity') ?: 0;
+}
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>

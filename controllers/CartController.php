@@ -54,40 +54,74 @@ class CartController extends Controller
     /**
      * Добавление товара в корзину (AJAX)
      */
-    public function actionAdd($productId)
+    public function actionAdd()
     {
-        Yii::$app->response->format = Response::FORMAT_JSON;
+        if (Yii::$app->request->isAjax) {
+            Yii::$app->response->format = Response::FORMAT_JSON;
 
-        $userId = Yii::$app->user->id;
-        $product = Product::findOne($productId);
+            $productId = Yii::$app->request->post('productId');
+            $userId = Yii::$app->user->id;
+            $product = Product::findOne($productId);
 
-        if (!$product || !$product->isAvailable()) {
-            return ['success' => false, 'message' => 'Товар не найден или недоступен'];
-        }
+            if (!$product || !$product->isAvailable()) {
+                return ['success' => false, 'message' => 'Товар не найден или недоступен'];
+            }
 
-        $cartItem = Cart::find()
-            ->where(['user_id' => $userId, 'product_id' => $productId])
-            ->one();
+            $cartItem = Cart::find()
+                ->where(['user_id' => $userId, 'product_id' => $productId])
+                ->one();
 
-        if ($cartItem) {
-            $cartItem->quantity += 1;
+            if ($cartItem) {
+                $cartItem->quantity += 1;
+            } else {
+                $cartItem = new Cart();
+                $cartItem->user_id = $userId;
+                $cartItem->product_id = $productId;
+                $cartItem->quantity = 1;
+            }
+
+            if ($cartItem->save()) {
+                $cartCount = Cart::getTotalQuantity($userId);
+                return [
+                    'success' => true,
+                    'message' => 'Товар "' . $product->name . '" добавлен в корзину',
+                    'cartCount' => $cartCount
+                ];
+            }
+
+            return ['success' => false, 'message' => 'Ошибка при добавлении в корзину'];
         } else {
-            $cartItem = new Cart();
-            $cartItem->user_id = $userId;
-            $cartItem->product_id = $productId;
-            $cartItem->quantity = 1;
-        }
+            // Для обычных запросов (без AJAX) - редирект
+            $productId = Yii::$app->request->post('productId');
+            $userId = Yii::$app->user->id;
+            $product = Product::findOne($productId);
 
-        if ($cartItem->save()) {
-            $cartCount = Cart::getTotalQuantity($userId);
-            return [
-                'success' => true, 
-                'message' => 'Товар добавлен в корзину',
-                'cartCount' => $cartCount
-            ];
-        }
+            if (!$product || !$product->isAvailable()) {
+                Yii::$app->session->setFlash('error', 'Товар не найден или недоступен');
+                return $this->redirect(['site/index']);
+            }
 
-        return ['success' => false, 'message' => 'Ошибка при добавлении в корзину'];
+            $cartItem = Cart::find()
+                ->where(['user_id' => $userId, 'product_id' => $productId])
+                ->one();
+
+            if ($cartItem) {
+                $cartItem->quantity += 1;
+            } else {
+                $cartItem = new Cart();
+                $cartItem->user_id = $userId;
+                $cartItem->product_id = $productId;
+                $cartItem->quantity = 1;
+            }
+
+            if ($cartItem->save()) {
+                Yii::$app->session->setFlash('success', 'Товар "' . $product->name . '" добавлен в корзину');
+            } else {
+                Yii::$app->session->setFlash('error', 'Ошибка при добавлении в корзину');
+            }
+
+            return $this->redirect(Yii::$app->request->referrer ?: ['site/index']);
+        }
     }
 
     /**
@@ -96,7 +130,7 @@ class CartController extends Controller
     public function actionRemove($id)
     {
         $cartItem = Cart::findOne($id);
-        
+
         if ($cartItem && $cartItem->user_id == Yii::$app->user->id) {
             $cartItem->delete();
             Yii::$app->session->setFlash('success', 'Товар удален из корзины');
@@ -113,7 +147,7 @@ class CartController extends Controller
         Yii::$app->response->format = Response::FORMAT_JSON;
 
         $cartItem = Cart::findOne($id);
-        
+
         if ($cartItem && $cartItem->user_id == Yii::$app->user->id && $quantity > 0) {
             $cartItem->quantity = $quantity;
             if ($cartItem->save()) {
