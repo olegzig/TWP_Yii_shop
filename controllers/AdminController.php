@@ -80,7 +80,7 @@ class AdminController extends Controller
     /**
      * Создание товара
      */
-    public function actionProductCreate()
+    public function actionCreate()
     {
         $model = new Product();
 
@@ -89,7 +89,7 @@ class AdminController extends Controller
             return $this->redirect(['products']);
         }
 
-        return $this->render('product-form', [
+        return $this->render('create', [
             'model' => $model,
         ]);
     }
@@ -97,7 +97,7 @@ class AdminController extends Controller
     /**
      * Редактирование товара
      */
-    public function actionProductUpdate($id)
+    public function actionUpdate($id)
     {
         $model = $this->findProductModel($id);
 
@@ -106,7 +106,7 @@ class AdminController extends Controller
             return $this->redirect(['products']);
         }
 
-        return $this->render('product-form', [
+         return $this->render('update', [
             'model' => $model,
         ]);
     }
@@ -114,7 +114,7 @@ class AdminController extends Controller
     /**
      * Удаление товара
      */
-    public function actionProductDelete($id)
+    public function actionDelete($id)
     {
         $model = $this->findProductModel($id);
         $model->delete();

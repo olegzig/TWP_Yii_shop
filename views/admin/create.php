@@ -6,12 +6,12 @@ use yii\bootstrap5\ActiveForm;
 /** @var yii\web\View $this */
 /** @var app\models\Product $model */
 
-$this->title = $model->isNewRecord ? 'Добавить товар' : 'Редактировать товар';
+$this->title = 'Добавить товар';
 $this->params['breadcrumbs'][] = ['label' => 'Товары', 'url' => ['products']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
-<div class="admin-product-form">
+<div class="admin-create">
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
@@ -35,13 +35,6 @@ $this->params['breadcrumbs'][] = $this->title;
                         </div>
                         
                         <div class="col-md-4">
-                            <?php if ($model->image): ?>
-                                <?= Html::img($model->getImageUrl(), [
-                                    'class' => 'img-fluid mb-2',
-                                    'style' => 'max-height: 200px;'
-                                ]) ?>
-                            <?php endif; ?>
-                            
                             <?= $form->field($model, 'imageFile')->fileInput() ?>
                         </div>
                     </div>

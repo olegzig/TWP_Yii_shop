@@ -13,7 +13,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="admin-products">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1><?= Html::encode($this->title) ?></h1>
-        <?= Html::a('Добавить товар', ['product-create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Добавить товар', ['create'], ['class' => 'btn btn-success']) ?>
     </div>
 
     <?= GridView::widget([
@@ -57,10 +57,10 @@ $this->params['breadcrumbs'][] = $this->title;
                 'template' => '{update} {delete}',
                 'buttons' => [
                     'update' => function ($url, $model) {
-                            return Html::a('Редактировать', $url, ['class' => 'btn btn-sm btn-primary']);
+                            return Html::a('Редактировать', ['update', 'id' => $model->id], ['class' => 'btn btn-sm btn-primary']);
                         },
                     'delete' => function ($url, $model) {
-                            return Html::a('Удалить', $url, [
+                            return Html::a('Удалить', ['delete', 'id' => $model->id], [
                                 'class' => 'btn btn-sm btn-danger',
                                 'data' => [
                                     'confirm' => 'Удалить этот товар?',
