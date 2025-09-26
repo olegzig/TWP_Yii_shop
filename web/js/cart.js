@@ -28,29 +28,3 @@ $(document).ready(function() {
         });
     });
 });
-
-function showAlert(message, type) {
-    // Удаляем все существующие алерты
-    const existingAlerts = document.querySelectorAll('.custom-alert');
-    existingAlerts.forEach(alert => alert.remove());
-    
-    const alertId = 'alert-' + Date.now();
-    const alertHtml = `
-        <div id="${alertId}" class="alert alert-${type} alert-dismissible fade show custom-alert" role="alert">
-            ${message}
-            <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
-        </div>
-    `;
-    
-    // Добавляем в начало контейнера
-    const container = document.querySelector('.container');
-    container.insertAdjacentHTML('afterbegin', alertHtml);
-    
-    // Автоматическое удаление через 3 секунды
-    setTimeout(() => {
-        const alertElement = document.getElementById(alertId);
-        if (alertElement) {
-            alertElement.remove();
-        }
-    }, 3000);
-}
