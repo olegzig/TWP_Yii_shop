@@ -34,10 +34,10 @@ $cartCount = Yii::$app->user->isGuest ? 0 : \app\models\Cart::getTotalQuantity(Y
     ]);
 
     $menuItems = [
-    ['label' => 'Главная', 'url' => ['/site/index']],
-    ['label' => 'О магазине', 'url' => ['/site/about']],
-    ['label' => 'Контакты', 'url' => ['/site/contact']],
-];
+        ['label' => 'Главная', 'url' => ['/site/index']],
+        ['label' => 'О магазине', 'url' => ['/site/about']],
+        ['label' => 'Контакты', 'url' => ['/site/contact']],
+    ];
 
     if (Yii::$app->user->isGuest) {
         $menuItems[] = ['label' => 'Войти', 'url' => ['/site/login']];

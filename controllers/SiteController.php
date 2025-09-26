@@ -129,4 +129,20 @@ class SiteController extends Controller
             'model' => $model,
         ]);
     }
+
+    /**
+     * О магазине
+     */
+    public function actionAbout()
+    {
+        return $this->render('about');
+    }
+
+    /**
+     * Контакты
+     */
+    public function actionContact()
+    {
+        return $this->render('contact');
+    }
 }

@@ -10,6 +10,7 @@ use yii\bootstrap5\Html;
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
 <html lang="<?= Yii::$app->language ?>">
+
 <head>
     <meta charset="<?= Yii::$app->charset ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,54 +26,78 @@ use yii\bootstrap5\Html;
         }
     </style>
 </head>
+
 <body>
-<?php $this->beginBody() ?>
+    <?php $this->beginBody() ?>
 
-<?php
-NavBar::begin([
-    'brandLabel' => 'Панель администратора',
-    'brandUrl' => ['/admin/index'],
-    'options' => ['class' => 'navbar-expand-lg navbar-dark bg-dark'],
-]);
+    <?php
+    NavBar::begin([
+        'brandLabel' => 'Панель администратора',
+        'brandUrl' => ['/admin/index'],
+        'options' => ['class' => 'navbar-expand-lg navbar-dark bg-dark'],
+    ]);
 
-echo Nav::widget([
-    'options' => ['class' => 'navbar-nav ms-auto'],
-    'items' => [[
-        'label' => 'Выйти (' . Yii::$app->user->identity->username . ')',
-        'url' => ['/site/logout'],
-        'linkOptions' => ['data-method' => 'post']
-    ]],
-]);
-NavBar::end();
-?>
+    echo Nav::widget([
+        'options' => ['class' => 'nav flex-column'],
+        'items' => [
+            [
+                'label' => '<i class="bi-house"></i> Главная',
+                'url' => ['/admin/index'],
+                'linkOptions' => ['class' => 'nav-link text-dark']
+            ],
+            [
+                'label' => '<i class="bi-box"></i> Товары',
+                'url' => ['/admin/products'],
+                'linkOptions' => ['class' => 'nav-link text-dark']
+            ],
+            [
+                'label' => '<i class="bi-globe"></i> Сайт',
+                'url' => ['/site/index'],
+                'linkOptions' => ['class' => 'nav-link text-dark']
+            ],
+        ],
+        'encodeLabels' => false,
+    ]);
+    NavBar::end();
+    ?>
 
-<div class="container-fluid">
-    <div class="row">
-        <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
-            <div class="position-sticky pt-3">
-                <?= Nav::widget([
-                    'options' => ['class' => 'nav flex-column'],
-                    'items' => [
-                        ['label' => 'Главная', 'url' => ['/admin/index'], 'icon' => 'bi-house'],
-                        ['label' => 'Товары', 'url' => ['/admin/products'], 'icon' => 'bi-box'],
-                        ['label' => 'Сайт', 'url' => ['/site/index'], 'icon' => 'bi-globe'],
-                    ],
-                    'encodeLabels' => false,
-                    'itemOptions' => ['class' => 'nav-item'],
-                    'linkOptions' => ['class' => 'nav-link text-dark'],
-                ]) ?>
-            </div>
-        </nav>
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                                href="<?= Yii::$app->urlManager->createUrl(['/admin/index']) ?>">
+                                <i class="bi-house"></i> Главная
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                                href="<?= Yii::$app->urlManager->createUrl(['/admin/products']) ?>">
+                                <i class="bi-box"></i> Товары
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                                href="<?= Yii::$app->urlManager->createUrl(['/site/index']) ?>">
+                                <i class="bi-globe"></i> Сайт
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
 
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-            <?= \yii\bootstrap5\Alert::widget() ?>
-            <?= $content ?>
-        </main>
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <?= \yii\bootstrap5\Alert::widget() ?>
+                <?= $content ?>
+            </main>
+        </div>
     </div>
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<?php $this->endBody() ?>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <?php $this->endBody() ?>
 </body>
+
 </html>
 <?php $this->endPage() ?>
