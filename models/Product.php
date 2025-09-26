@@ -147,4 +147,9 @@ class Product extends ActiveRecord
 
         return parent::save($runValidation, $attributeNames);
     }
+
+    public function getFormattedPrice()
+{
+    return number_format($this->price, 2) . ' BYN';
+}
 }

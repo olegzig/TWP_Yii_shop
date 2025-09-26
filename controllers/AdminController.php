@@ -84,13 +84,9 @@ class AdminController extends Controller
     {
         $model = new Product();
 
-        if ($model->load(Yii::$app->request->post())) {
-            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
-            
-            if ($model->save()) {
-                Yii::$app->session->setFlash('success', 'Товар успешно создан');
-                return $this->redirect(['products']);
-            }
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Товар успешно создан');
+            return $this->redirect(['products']);
         }
 
         return $this->render('product-form', [
@@ -105,13 +101,9 @@ class AdminController extends Controller
     {
         $model = $this->findProductModel($id);
 
-        if ($model->load(Yii::$app->request->post())) {
-            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
-            
-            if ($model->save()) {
-                Yii::$app->session->setFlash('success', 'Товар успешно обновлен');
-                return $this->redirect(['products']);
-            }
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Товар успешно обновлен');
+            return $this->redirect(['products']);
         }
 
         return $this->render('product-form', [

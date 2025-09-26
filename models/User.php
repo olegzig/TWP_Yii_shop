@@ -26,7 +26,7 @@ class User extends ActiveRecord implements IdentityInterface
 {
     const STATUS_DELETED = 0;
     const STATUS_ACTIVE = 10;
-    
+
     const ROLE_USER = 'user';
     const ROLE_ADMIN = 'admin';
 
@@ -59,21 +59,21 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-        [['username', 'email'], 'required'],
-        [['password'], 'required', 'on' => 'signup'],
-        [['status'], 'integer'],
-        [['created_at', 'updated_at'], 'safe'],
-        [['username', 'email', 'avatar'], 'string', 'max' => 255],
-        [['auth_key'], 'string', 'max' => 32],
-        [['role'], 'string', 'max' => 20],
-        [['username'], 'unique'],
-        [['email'], 'unique'],
-        [['email'], 'email'],
-        ['status', 'default', 'value' => self::STATUS_ACTIVE],
-        ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_DELETED]],
-        ['role', 'default', 'value' => self::ROLE_USER],
-        ['role', 'in', 'range' => [self::ROLE_USER, self::ROLE_ADMIN]],
-    ];
+            [['username', 'email'], 'required'],
+            [['password'], 'required', 'on' => 'signup'],
+            [['status'], 'integer'],
+            [['created_at', 'updated_at'], 'safe'],
+            [['username', 'email', 'avatar'], 'string', 'max' => 255],
+            [['auth_key'], 'string', 'max' => 32],
+            [['role'], 'string', 'max' => 20],
+            [['username'], 'unique'],
+            [['email'], 'unique'],
+            [['email'], 'email'],
+            ['status', 'default', 'value' => self::STATUS_ACTIVE],
+            ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_DELETED]],
+            ['role', 'default', 'value' => self::ROLE_USER],
+            ['role', 'in', 'range' => [self::ROLE_USER, self::ROLE_ADMIN]],
+        ];
     }
 
     /**
@@ -147,6 +147,14 @@ class User extends ActiveRecord implements IdentityInterface
     public function getAuthKey()
     {
         return $this->auth_key;
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function getCartItemsCount()
+    {
+        return Cart::getTotalQuantity($this->id);
     }
 
     /**

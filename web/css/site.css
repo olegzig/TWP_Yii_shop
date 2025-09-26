@@ -86,3 +86,24 @@ a.desc:after {
 .form-group {
     margin-bottom: 1rem;
 }
+
+.product-card {
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-img-top-container {
+    background: #f8f9fa;
+}
+
+.sidebar .nav-link {
+    padding: 10px 15px;
+    margin: 2px 0;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #e9ecef;
+}
