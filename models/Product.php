@@ -6,6 +6,7 @@ use Yii;
 use yii\db\ActiveRecord;
 use yii\behaviors\TimestampBehavior;
 use yii\db\Expression;
+use yii\web\UploadedFile;
 
 /**
  * Product model
@@ -24,6 +25,7 @@ class Product extends ActiveRecord
 {
     const STATUS_INACTIVE = 0;
     const STATUS_ACTIVE = 1;
+    public $imageFile;
 
     /**
      * {@inheritdoc}
@@ -60,6 +62,7 @@ class Product extends ActiveRecord
             [['stock', 'status'], 'integer'],
             [['created_at', 'updated_at'], 'safe'],
             [['name', 'image'], 'string', 'max' => 255],
+            ['imageFile', 'image', 'skipOnEmpty' => true, 'extensions' => 'png, jpg, jpeg'],
             ['status', 'default', 'value' => self::STATUS_ACTIVE],
             ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE]],
             ['stock', 'default', 'value' => 0],
@@ -106,5 +109,42 @@ class Product extends ActiveRecord
     public function isAvailable()
     {
         return $this->status === self::STATUS_ACTIVE && $this->stock > 0;
+    }
+
+    public function upload()
+    {
+        if ($this->imageFile) {
+            $fileName = Yii::$app->security->generateRandomString() . '.' . $this->imageFile->extension;
+            $imagePath = Yii::getAlias('@webroot/uploads/products/');
+
+            // Создаем папку если не существует
+            if (!is_dir($imagePath)) {
+                mkdir($imagePath, 0777, true);
+            }
+
+            if ($this->imageFile->saveAs($imagePath . $fileName)) {
+                // Удаляем старое изображение если оно есть
+                if ($this->image && file_exists($imagePath . $this->image)) {
+                    unlink($imagePath . $this->image);
+                }
+                $this->image = $fileName;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public function save($runValidation = true, $attributeNames = null)
+    {
+        if ($runValidation && !$this->validate($attributeNames)) {
+            return false;
+        }
+
+        $this->imageFile = UploadedFile::getInstance($this, 'imageFile');
+        if ($this->imageFile) {
+            $this->upload();
+        }
+
+        return parent::save($runValidation, $attributeNames);
     }
 }

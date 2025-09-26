@@ -9,7 +9,7 @@ $config = [
     'bootstrap' => ['log'],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
-        '@npm'   => '@vendor/npm-asset',
+        '@npm' => '@vendor/npm-asset',
     ],
     'components' => [
         'request' => [
@@ -43,14 +43,19 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'login' => 'site/login',
+                'signup' => 'site/signup',
+                'logout' => 'site/logout',
+                'profile' => 'profile/index',
+                'cart' => 'cart/index',
+                'admin' => 'admin/index',
+                'admin/products' => 'admin/products',
             ],
         ],
-        */
     ],
     'params' => $params,
 ];

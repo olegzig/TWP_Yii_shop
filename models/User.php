@@ -59,20 +59,21 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'email', 'password_hash'], 'required'],
-            [['status'], 'integer'],
-            [['created_at', 'updated_at'], 'safe'],
-            [['username', 'email', 'avatar'], 'string', 'max' => 255],
-            [['auth_key'], 'string', 'max' => 32],
-            [['role'], 'string', 'max' => 20],
-            [['username'], 'unique'],
-            [['email'], 'unique'],
-            [['email'], 'email'],
-            ['status', 'default', 'value' => self::STATUS_ACTIVE],
-            ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_DELETED]],
-            ['role', 'default', 'value' => self::ROLE_USER],
-            ['role', 'in', 'range' => [self::ROLE_USER, self::ROLE_ADMIN]],
-        ];
+        [['username', 'email'], 'required'],
+        [['password'], 'required', 'on' => 'signup'],
+        [['status'], 'integer'],
+        [['created_at', 'updated_at'], 'safe'],
+        [['username', 'email', 'avatar'], 'string', 'max' => 255],
+        [['auth_key'], 'string', 'max' => 32],
+        [['role'], 'string', 'max' => 20],
+        [['username'], 'unique'],
+        [['email'], 'unique'],
+        [['email'], 'email'],
+        ['status', 'default', 'value' => self::STATUS_ACTIVE],
+        ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_DELETED]],
+        ['role', 'default', 'value' => self::ROLE_USER],
+        ['role', 'in', 'range' => [self::ROLE_USER, self::ROLE_ADMIN]],
+    ];
     }
 
     /**

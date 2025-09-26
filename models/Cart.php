@@ -80,4 +80,19 @@ class Cart extends ActiveRecord
     {
         return $this->quantity * $this->product->price;
     }
+
+    public static function getTotalQuantity($userId)
+    {
+        return (int) Cart::find()
+            ->where(['user_id' => $userId])
+            ->sum('quantity');
+    }
+
+    public static function getCartItems($userId)
+    {
+        return Cart::find()
+            ->where(['user_id' => $userId])
+            ->with('product')
+            ->all();
+    }
 }

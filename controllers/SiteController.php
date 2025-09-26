@@ -3,12 +3,13 @@
 namespace app\controllers;
 
 use Yii;
-use yii\filters\AccessControl;
 use yii\web\Controller;
-use yii\web\Response;
-use yii\filters\VerbFilter;
+use yii\filters\AccessControl;
 use app\models\LoginForm;
 use app\models\ContactForm;
+use app\models\Product;
+use app\models\User;
+use yii\data\ActiveDataProvider;
 
 class SiteController extends Controller
 {
@@ -27,12 +28,6 @@ class SiteController extends Controller
                         'allow' => true,
                         'roles' => ['@'],
                     ],
-                ],
-            ],
-            'verbs' => [
-                'class' => VerbFilter::class,
-                'actions' => [
-                    'logout' => ['post'],
                 ],
             ],
         ];
@@ -55,19 +50,29 @@ class SiteController extends Controller
     }
 
     /**
-     * Displays homepage.
-     *
-     * @return string
+     * Главная страница - плитка товаров
      */
     public function actionIndex()
     {
-        return $this->render('index');
+        $dataProvider = new ActiveDataProvider([
+            'query' => Product::find()->where(['status' => Product::STATUS_ACTIVE]),
+            'pagination' => [
+                'pageSize' => 12,
+            ],
+            'sort' => [
+                'defaultOrder' => [
+                    'created_at' => SORT_DESC,
+                ]
+            ],
+        ]);
+
+        return $this->render('index', [
+            'dataProvider' => $dataProvider,
+        ]);
     }
 
     /**
-     * Login action.
-     *
-     * @return Response|string
+     * Логин
      */
     public function actionLogin()
     {
@@ -87,42 +92,41 @@ class SiteController extends Controller
     }
 
     /**
-     * Logout action.
-     *
-     * @return Response
+     * Выход
      */
     public function actionLogout()
     {
         Yii::$app->user->logout();
-
         return $this->goHome();
     }
 
     /**
-     * Displays contact page.
-     *
-     * @return Response|string
+     * Регистрация
      */
-    public function actionContact()
+    public function actionSignup()
     {
-        $model = new ContactForm();
-        if ($model->load(Yii::$app->request->post()) && $model->contact(Yii::$app->params['adminEmail'])) {
-            Yii::$app->session->setFlash('contactFormSubmitted');
-
-            return $this->refresh();
+        if (!Yii::$app->user->isGuest) {
+            return $this->goHome();
         }
-        return $this->render('contact', [
+
+        $model = new User();
+        $model->scenario = 'signup';
+
+        if ($model->load(Yii::$app->request->post())) {
+            // Устанавливаем пароль
+            $model->setPassword($model->password);
+            $model->generateAuthKey();
+            $model->role = User::ROLE_USER;
+            $model->status = User::STATUS_ACTIVE;
+
+            if ($model->save()) {
+                Yii::$app->session->setFlash('success', 'Регистрация прошла успешно! Теперь вы можете войти.');
+                return $this->redirect(['login']);
+            }
+        }
+
+        return $this->render('signup', [
             'model' => $model,
         ]);
-    }
-
-    /**
-     * Displays about page.
-     *
-     * @return string
-     */
-    public function actionAbout()
-    {
-        return $this->render('about');
     }
 }
